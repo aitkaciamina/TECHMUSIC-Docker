@@ -1,0 +1,28 @@
+
+services:
+  #  Web App Container Port
+  web-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://mongodb-db:27017/online_learning
+      - JWT_SECRET=your_fallback_development_secret_key
+    depends_on:
+      - mongodb-db
+    restart: always
+
+  #  MongoDB Container Port
+  mongodb-db:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_vault:/data/db
+    restart: always
+
+volumes:
+  mongo_vault:
